@@ -109,7 +109,45 @@ IImmutableList = interface(IReadWriteSync)
 
 该接口继承自 `IImmutableList` 接口。
 
-它在 `IImmutableList` 接口的基础上，增加了添加、删除、修改、排序、翻转等操作。后面我们会在介绍具体实现类的时候来详细讲解这些操作。
+它在 `IImmutableList` 接口的基础上，增加了添加、删除、修改、排序、翻转等操作。它的定义如下：
+
+```delphi
+  IList = interface(IImmutableList)
+  ['{DE925411-42B8-4DB3-A00C-B585C087EC4C}']
+    procedure Put(Index: Integer; const Value: Variant);
+    procedure SetCapacity(NewCapacity: Integer);
+    procedure SetCount(NewCount: Integer);
+    function Add(const Value: Variant): Integer;
+    procedure AddAll(const AList: IImmutableList); overload;
+    procedure AddAll(const Container: Variant); overload;
+    procedure AddAll(const ConstArray: array of const); overload;
+    procedure Assign(const Source: IImmutableList);
+    procedure Clear;
+    function Compare(const Value1, Value2: Variant): Integer;
+    function Delete(Index: Integer): Variant;
+    procedure DeleteRange(Index, ACount: Integer);
+    procedure Exchange(Index1, Index2: Integer);
+    procedure Insert(Index: Integer; const Value: Variant);
+    procedure InsertRange(Index: Integer; const AList: IImmutableList); overload;
+    procedure InsertRange(Index: Integer; const Container: Variant); overload;
+    procedure InsertRange(Index: Integer; const ConstArray: array of const); overload;
+    procedure InitLock;
+    procedure InitReadWriteLock;
+    procedure Move(CurIndex, NewIndex: Integer);
+    function Remove(const Value: Variant): Integer; overload;
+    function Remove(const Value: Variant; Direction: TDirection): Integer; overload;
+    procedure Pack;
+    procedure Reverse;
+    procedure Sort; overload;
+    procedure Sort(CompareProc: TListCompareMethod); overload;
+    procedure TrimExcess;
+    property Item[Index: Integer]: Variant read Get write Put; default;
+    property Capacity: Integer read GetCapacity write SetCapacity;
+    property Count: Integer read GetCount write SetCount;
+  end;
+```
+
+后面我们会在介绍具体实现类的时候来详细讲解这些操作。
 
 # TAbstractList 类
 
