@@ -163,7 +163,7 @@ IImmutableList = interface(IReadWriteSync)
   IArrayList = interface(IList)
   ['{0D12803C-6B0B-476B-A9E3-C219BF651BD1}']
   end;
-···
+```
 
 该接口继承自 `IList` 接口，并且没有添加任何操作。你可能会觉得这样定义比较奇怪，因为在平时使用时，该接口似乎是没有什么用处的。
 
