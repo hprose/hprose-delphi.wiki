@@ -85,3 +85,22 @@ IImmutableList = interface(IReadWriteSync)
 
 原因是 Delphi 的接口本身只支持单继承。如果不在 `IImmutableList` 中继承 `IReadWriteSync` 接口的话，就没有办法在 `IList` 接口中，同时继承 `IImmutableList` 和 `IReadWriteSync` 这两个独立的接口。
 
+`IImmutableList` 中还提供了枚举器操作：
+
+```delphi
+    function GetEnumerator: IListEnumerator;
+```
+
+该操作返回一个 `IListEnumerator` 接口对象。`IListEnumerator` 接口定义如下：
+
+```delphi
+  IListEnumerator = interface
+  ['{767477EC-A143-4DC6-9962-A6837A7AEC01}']
+    function GetCurrent: Variant;
+    function MoveNext: Boolean;
+    procedure Reset;
+    property Current: Variant read GetCurrent;
+  end;
+```
+
+有了该操作之后，在 Delphi 2005 以上或 FreePascal 2.5.1 以上的版本中，就可以通过 `for...in` 语句来操作 Hprose 中所有列表接口的对象了。
