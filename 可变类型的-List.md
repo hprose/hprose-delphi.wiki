@@ -111,7 +111,7 @@ IImmutableList = interface(IReadWriteSync)
 
 它在 `IImmutableList` 接口的基础上，增加了添加、删除、修改、排序、翻转等操作。后面我们会在介绍具体实现类的时候来详细讲解这些操作。
 
-# TAbstractList 接口
+# TAbstractList 类
 
 该类是所有可变类型 List 的基类，它实现了 `IList` 接口上的枚举器，复制和同步等操作。它继承自 `TInterfacedObject`，因此它也继承了接口生存周期管理。它是一个抽象类，您不应该对它进行实例化。
 
