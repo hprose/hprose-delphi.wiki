@@ -157,3 +157,26 @@ IImmutableList = interface(IReadWriteSync)
 
 该类上还实现了一个类方法 `Split`。但因为 `TAbstractList` 是抽象类，所以您只能在它的可实例化子类上调用它。该方法的具体用法，我们在下面介绍 `TArrayList` 类时来详细介绍。
 
+# IArrayList 接口
+
+```delphi
+  IArrayList = interface(IList)
+  ['{0D12803C-6B0B-476B-A9E3-C219BF651BD1}']
+  end;
+···
+
+该接口继承自 `IList` 接口，并且没有添加任何操作。你可能会觉得这样定义比较奇怪，因为在平时使用时，该接口似乎是没有什么用处的。
+
+这样做的原因是为了在反序列化列表类型数据时，可以通过指定该具体的接口，来反序列化为具体的列表实现类的对象。
+
+`IArrayList` 接口对应 `TArrayList` 实现。
+
+`IHashedList` 接口对应 `THashedList` 实现。
+
+`ICaseInsensitiveArrayList` 接口对应 `TCaseInsensitiveArrayList` 实现。
+
+`ICaseInsensitiveHashedList` 接口对应 `TCaseInsensitiveHashedList` 实现。
+
+如果反序列化时，指定的类型是 `IList` 或者 `IImmutableList` 接口类型，那么反序列化时，会反序列化为 `TArrayList` 实现的具体对象。
+
+关于[[序列化和反序列化]]的内容，我们会在后面具体的章节中在详细介绍。
