@@ -83,7 +83,7 @@ IImmutableList = interface(IReadWriteSync)
 
 你可能会奇怪 `IImmutableList` 作为一个不变列表接口，其实是不需要锁的，为何要继承 `IReadWriteSync` 接口呢？
 
-原因是 Delphi 的接口本身只支持单继承。如果不在 `IImmutableList` 中继承 `IReadWriteSync` 接口的话，就没有办法在 `IList` 接口中，同时继承 `IImmutableList` 和 `IReadWriteSync` 这两个独立的接口。
+原因是 Delphi 的接口本身只支持单继承。如果不在 `IImmutableList` 中继承 `IReadWriteSync` 接口的话，就没有办法在 `IList` 接口中同时继承 `IImmutableList` 和 `IReadWriteSync` 这两个独立的接口。
 
 `IImmutableList` 中还提供了枚举器操作：
 
@@ -104,3 +104,18 @@ IImmutableList = interface(IReadWriteSync)
 ```
 
 有了该操作之后，在 Delphi 2005 以上或 FreePascal 2.5.1 以上的版本中，就可以通过 `for...in` 语句来操作 Hprose 中所有列表接口的对象了。
+
+# IList 接口
+
+该接口继承自 `IImmutableList` 接口。
+
+它在 `IImmutableList` 接口的基础上，增加了添加、删除、修改、排序、翻转等操作。后面我们会在介绍具体实现类的时候来详细讲解这些操作。
+
+# TAbstractList 接口
+
+该类是所有可变类型 List 的基类，它实现了 `IList` 接口上的枚举器，复制和同步等操作。它继承自 `TInterfacedObject`，因此它也继承了接口生存周期管理。它是一个抽象类，您不应该对它进行实例化。
+
+如果您打算实现自己的可变类型 List，那么您应该直接或间接的继承自它。因为在 Hprose 序列化和反序列化时，判断一个类是否是可变类型的 List 是通过判断 `TAbstractList` 是否是这个类的祖先类的方式完成的。
+
+该类上还实现了一个类方法 `Split`。但因为 `TAbstractList` 是抽象类，所以您只能在它的可实例化子类上调用它。该方法的具体用法，我们在下面介绍 `TArrayList` 类时来详细介绍。
+
