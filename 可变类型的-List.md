@@ -49,3 +49,39 @@ Delphi 2009 以后引入的泛型容器基本上解决了上述问题，但是�
 +--------------->|TCaseInsensitiveArrayList|   |TCaseInsensitiveHashedList|<-----------+
                  +-------------------------+   +--------------------------+             
 ```
+
+# IImmutableList 接口
+
+`IImmutableList` 接口中提供了一些对列表只读操作的一些方法和属性，其定义如下：
+
+```delphi
+IImmutableList = interface(IReadWriteSync)
+  ['{1D116D24-E964-E019-FC27-AFE4BF2A181D}']
+    function Get(Index: Integer): Variant;
+    function GetCapacity: Integer;
+    function GetCount: Integer;
+    function Contains(const Value: Variant): Boolean;
+    function GetEnumerator: IListEnumerator;
+    function IndexOf(const Value: Variant): Integer;
+    function LastIndexOf(const Value: Variant): Integer;
+    function Join(const Glue: string = ',';
+                  const LeftPad: string = '';
+                  const RightPad: string = ''): string;
+    procedure Lock;
+    procedure Unlock;
+    function ToArray: TVariants; overload;
+    function ToArray(VarType: TVarType): Variant; overload;
+    function First: Variant;
+    function Last: Variant;
+    property Item[Index: Integer]: Variant read Get; default;
+    property Capacity: Integer read GetCapacity;
+    property Count: Integer read GetCount;
+  end;
+```
+
+它是 `IList` 的父接口。
+
+你可能会奇怪 `IImmutableList` 作为一个不变列表接口，其实是不需要锁的，为何要继承 `IReadWriteSync` 接口呢？
+
+原因是 Delphi 的接口本身只支持单继承。如果不在 `IImmutableList` 中继承 `IReadWriteSync` 接口的话，就没有办法在 `IList` 接口中，同时继承 `IImmutableList` 和 `IReadWriteSync` 这两个独立的接口。
+
