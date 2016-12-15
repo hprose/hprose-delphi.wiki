@@ -437,3 +437,55 @@ TRUE
 通过上面的例子我们还可以看出 `Contains`, `IndexOf` 和 `LastIndexOf` 方法的不同之处。`Contains` 方法只返回存在与否。`IndexOf` 方法会返回具体位置，如果不存在，则返回 `-1`。`LastIndexOf` 方法也是返回具体的位置，但是它是从后往前查找。
 
 这三个方法在 `TArrayList` 中的时间复杂度都是 O(n)，这与后面将要介绍的 `THashedList` 和 `TCaseInsensitiveHashedList` 是不同的，后面我们在介绍它们时再举例说明。
+
+## 删除元素
+
+通过 `Delete` 或 `Remove` 都可以删除元素。
+
+`Delete` 是根据索引删除并返回删除的元素，例如：
+
+```delphi
+procedure DeleteDemo;
+var
+  List: IList;
+  I: Integer;
+begin
+  List := ArrayList([1, 'abc', 3.14, True]);
+  Writeln(List.Delete(2));
+  Writeln(List.Delete(2));
+end;
+```
+
+运行结果为：
+
+>
+```
+3.14
+True
+```
+>
+
+`Remove` 是根据元素删除并返回删除的索引，例如：
+
+```delphi
+procedure RemoveDemo;
+var
+  List: IList;
+  I: Integer;
+begin
+  List := ArrayList([1, 'abc', 3.14, True]);
+  Writeln(List.Remove('abc'));
+  Writeln(List.Remove(True));
+end;
+```
+
+运行结果为：
+
+>
+```
+1
+2
+```
+>
+
+我们会发现，元素删除后，后面的元素会自动往前移动。
