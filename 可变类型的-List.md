@@ -300,11 +300,7 @@ var
   List: IList;
   I: Integer;
 begin
-  List := TArrayList.Create;
-  List.Add(1);
-  List.Add('abc');
-  List.Add(3.14);
-  List.Add(True);
+  List :=  ArrayList([1, 'abc', 3.14, True]);
   List.Insert(0, 'top');
   List.Insert(3, 'middle');
   List.Insert(6, 'bottom');
@@ -323,6 +319,34 @@ middle
 3.14
 True
 bottom
+```
+>
+
+另外，你还可以通过 `InsertRange` 方法来一次插入一组数据，例如：
+
+```delphi
+procedure InsertDemo;
+var
+  List: IList;
+  I: Integer;
+begin
+  List :=  ArrayList([1, 'abc', 3.14, True]);
+  List.InsertRange(2, ArrayList([1, 2, 3]));
+  for I := 0 to List.Count - 1 do Writeln(List[I]);
+end;
+```
+
+运行结果如下：
+
+>
+```
+1
+abc
+1
+2
+3
+3.14
+True
 ```
 >
 
