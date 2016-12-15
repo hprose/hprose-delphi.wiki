@@ -330,7 +330,7 @@ var
   List: IList;
   I: Integer;
 begin
-  List :=  ArrayList([1, 'abc', 3.14, True]);
+  List := ArrayList([1, 'abc', 3.14, True]);
   List.InsertRange(2, [1, 2, 3]);
   for I := 0 to List.Count - 1 do Writeln(List[I]);
 end;
@@ -360,11 +360,7 @@ var
   List: IList;
   I: Integer;
 begin
-  List := TArrayList.Create;
-  List.Add(1);
-  List.Add('abc');
-  List.Add(3.14);
-  List.Add(True);
+  List := ArrayList([1, 'abc', 3.14, True]);
   List.Move(2, 0);
   for I := 0 to List.Count - 1 do Writeln(List[I]);
 end;
