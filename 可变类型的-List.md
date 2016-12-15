@@ -450,7 +450,6 @@ TRUE
 procedure DeleteDemo;
 var
   List: IList;
-  I: Integer;
 begin
   List := ArrayList([1, 'abc', 3.14, True]);
   Writeln(List.Delete(2));
@@ -473,7 +472,6 @@ True
 procedure RemoveDemo;
 var
   List: IList;
-  I: Integer;
 begin
   List := ArrayList([1, 'abc', 3.14, True]);
   Writeln(List.Remove('abc'));
@@ -491,3 +489,28 @@ end;
 >
 
 通过上面的结果，我们还会发现，元素删除后，后面的元素会自动往前移动。
+
+## 清空
+
+通过 `Clear` 方法可以清空所有元素，如果要删除 `IList` 对象中的所有元素，使用 `Clear` 比使用 `Delete` 快很多。
+
+例如：
+
+```delphi
+procedure ClearDemo;
+var
+  List: IList;
+begin
+  List := ArrayList([1, 'abc', 3.14, True]);
+  List.Clear;
+  Writeln(List.Count);
+end;
+```
+
+结果为：
+
+>
+```
+0
+```
+>
