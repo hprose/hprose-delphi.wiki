@@ -325,7 +325,7 @@ bottom
 另外，你还可以通过 `InsertRange` 方法来一次插入一组数据，例如：
 
 ```delphi
-procedure InsertDemo;
+procedure InsertRangeDemo;
 var
   List: IList;
   I: Integer;
@@ -373,6 +373,33 @@ end;
 3.14
 1
 abc
+True
+```
+>
+
+## 交换元素
+
+通过 `Exchange` 方法可以将一个元素从一个位置移动到另一个位置，例如：
+
+```delphi
+procedure ExchangeDemo;
+var
+  List: IList;
+  I: Integer;
+begin
+  List := ArrayList([1, 'abc', 3.14, True]);
+  List.Exchange(2, 0);
+  for I := 0 to List.Count - 1 do Writeln(List[I]);
+end;
+```
+
+运行结果如下：
+
+>
+```
+3.14
+abc
+1
 True
 ```
 >
