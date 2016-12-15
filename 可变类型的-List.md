@@ -331,7 +331,7 @@ var
   I: Integer;
 begin
   List :=  ArrayList([1, 'abc', 3.14, True]);
-  List.InsertRange(2, ArrayList([1, 2, 3]));
+  List.InsertRange(2, [1, 2, 3]);
   for I := 0 to List.Count - 1 do Writeln(List[I]);
 end;
 ```
