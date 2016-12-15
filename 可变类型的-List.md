@@ -167,7 +167,7 @@ IImmutableList = interface(IReadWriteSync)
 
 该接口继承自 `IList` 接口，并且没有添加任何操作。你可能会觉得这样定义比较奇怪，因为在平时使用时，该接口似乎是没有什么用处的。
 
-这样做的原因是为了在反序列化列表类型数据时，可以通过指定该具体的接口，来反序列化为具体的列表实现类的对象。
+这样做的原因是为了在反序列化列表类型数据时，可以通过指定该具体的接口，来反序列化为具体的实现类对象。
 
 `IArrayList` 接口对应 `TArrayList` 实现。
 
@@ -177,6 +177,68 @@ IImmutableList = interface(IReadWriteSync)
 
 `ICaseInsensitiveHashedList` 接口对应 `TCaseInsensitiveHashedList` 实现。
 
-如果反序列化时，指定的类型是 `IList` 或者 `IImmutableList` 接口类型，那么反序列化时，会反序列化为 `TArrayList` 实现的具体对象。
+如果反序列化时，指定的类型是 `IList` 或者 `IImmutableList` 接口类型，那么反序列化时，也会反序列化为 `TArrayList` 实现的具体对象。
 
 关于[[序列化和反序列化]]的内容，我们会在后面具体的章节中在详细介绍。
+
+# TArrayList 类
+
+该类直接继承自 `TAbstractList`，它是最常用的 List。它内部是通过动态数组实现的。
+
+## 创建 TArrayList 对象
+
+`TArrayList` 有多个构造方法，其中有一部分继承自 `TAbstractList`：
+
+```delphi
+constructor Create(ACapacity: Integer = 4; Sync: Boolean = True; ReadWriteSync: Boolean = False); overload; override;
+constructor Create(Sync: Boolean; ReadWriteSync: Boolean = False); overload; virtual;
+constructor Create(const AList: IImmutableList; Sync: Boolean = True; ReadWriteSync: Boolean = False); overload; virtual;
+constructor Create(const Container: Variant; Sync: Boolean = True; ReadWriteSync: Boolean = False); overload; virtual;
+constructor Create(const ConstArray: array of const; Sync: Boolean = True; ReadWriteSync: Boolean = False); overload; virtual;
+```
+
+`ACapacity` 参数是初始化容量，如果您事先确知要放入的元素个数，那么将容量设置为与元素个数相同或多于元素个数，可以在后面放入元素时，避免内存重新分配。该参数默认值为 4。
+
+初始化容量不代表这个 List 只能放多少个元素，也不代表这个 List 有多少个元素。它只代表在不重新分配内存的情况下，能放入的元素个数。当元素个数增长到超过这个容量时，这个容量会自动扩大，您不需要做任何特殊操作。
+
+`Sync` 表示是否默认创建带有线程同步锁的 List 对象。默认为 `True`，如果你不需要在程序对该 List 做 `Lock`、`UnLock` 操作，那么你可以将该参数设置为 `False`。即使创建了不带锁的 List 对象，后面还可以通过调用该对象的 `InitLock` 方法来初始化锁，之后 `Lock` 和 `UnLock` 方法也可以正常使用。
+
+`ReadWriteSync` 是表示是否默认创建带多读单写锁的 List 对象。，如果需要该功能，在通过构造函数创建对象时，只需要将 `ReadWriteSync` 参数设置为 `True` 即可，该参数默认为 `False`。之后可以通过 `BeginRead`、`EndRead`、`BeginWrite`、`EndWrite` 这四个方法来操作读写锁。也可以在创建不带锁的对象后，单独调用 `InitReadWriteLock` 来初始化多读单写锁。
+
+创建 List 对象时，可以设置初始值，初始值可以是一个 `IImmutableList` 对象（即所有的 Hprose 中定义的 List 对象），或者一个 `Variant` 类型的变量，该变量中保存的值需要是一个 List 对象或者是一个动态数组，如果是其它类型的 Variant 类型的变量，将会被忽略。初始值还支持 `array of const` 类型的参数。
+
+通常创建 TArrayList 对象之后，不应该直接保存为 TArrayList 类型的对象，这样需要自己手动管理内存，更方便的方法是把返回的对象保存为一个 IList 的接口变量中。Hprose 还提供了一个简单的创建带有初始值的函数：
+
+```delphi
+function ArrayList(const Elements: array of const): IArrayList;
+```
+
+例如：
+
+```delphi
+procedure CreateDemo;
+var
+  L: IArrayList;
+  I: Integer;
+begin
+  L := ArrayList([1, 2, 3]);
+  for I := 0 to L.Count - 1 do
+    Writeln(L[I]);
+end;
+```
+
+Hprose 最新的版本还支持将一个 `IList` 保存到 `Variant` 变量中，并直接在这个变量上操作 `IList` 上的属性和方法。不过需要注意的是，不能直接在 `Varaint` 变量上像操作数组那样直接通过下标来存取元素，例如：
+
+```delphi
+procedure CreateDemo2;
+var
+  L: Variant;
+  I: Integer;
+begin
+  L := ArrayList([1, 2, 3]);
+  for I := 0 to L.Count - 1 do
+    Writeln(L.Get(I));
+end;
+```
+
+这里获取元素需要用 `Get` 方法。
