@@ -404,3 +404,36 @@ True
 ```
 >
 
+## 查找元素
+
+通过 `Contains`, `IndexOf` 或 `LastIndexOf` 方法我们可以确认一个元素是否在 `IList` 对象，例如：
+
+```delphi
+procedure FindDemo;
+var
+  List: IList;
+begin
+  List := ArrayList([1, 'abc', 3.14, True, 'abc']);
+  Writeln(List.Contains('hello'));
+  Writeln(List.Contains('abc'));
+  Writeln(List.IndexOf(3.14));
+  Writeln(List.IndexOf(False));
+  Writeln(List.LastIndexOf('abc'));
+  Writeln(List.LastIndexOf(1));
+end;
+```
+
+运行结果如下：
+
+```
+FALSE
+TRUE
+2
+-1
+4
+0
+```
+
+通过上面的例子我们还可以看出 `Contains`, `IndexOf` 和 `LastIndexOf` 方法的不同之处。`Contains` 方法只返回存在与否。`IndexOf` 方法会返回具体位置，如果不存在，则返回 `-1`。`LastIndexOf` 方法也是返回具体的位置，但是它是从后往前查找。
+
+这三个方法在 `TArrayList` 中的时间复杂度都是 O(n)，这与后面将要介绍的 `THashedList` 和 `TCaseInsensitiveHashedList` 是不同的，后面我们在介绍它们时再举例说明。
