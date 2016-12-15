@@ -289,3 +289,71 @@ True
 >
 
 上面代码中我们使用 `List2.Last` 方法来获取列表的最后一个元素，它相当于 `List2[List2.Count - 1]`，但是写起来更简单。另外，与之对应的，还有一个 `First` 方法可以用来获取第一个元素。
+
+## 插入元素
+
+使用 `Insert` 方法可以在列表的任何位置插入元素，例如：
+
+```delphi
+procedure InsertDemo;
+var
+  List: IList;
+  I: Integer;
+begin
+  List := TArrayList.Create;
+  List.Add(1);
+  List.Add('abc');
+  List.Add(3.14);
+  List.Add(True);
+  List.Insert(0, 'top');
+  List.Insert(3, 'middle');
+  List.Insert(6, 'bottom');
+  for I := 0 to List.Count - 1 do Writeln(List[I]);
+end;
+```
+
+运行结果如下：
+
+>
+```
+top
+1
+abc
+middle
+3.14
+True
+bottom
+```
+>
+
+## 移动元素
+
+通过 `Move` 方法可以将一个元素从一个位置移动到另一个位置，例如：
+
+```delphi
+procedure MoveDemo;
+var
+  List: IList;
+  I: Integer;
+begin
+  List := TArrayList.Create;
+  List.Add(1);
+  List.Add('abc');
+  List.Add(3.14);
+  List.Add(True);
+  List.Move(2, 0);
+  for I := 0 to List.Count - 1 do Writeln(List[I]);
+end;
+```
+
+运行结果如下：
+
+>
+```
+3.14
+1
+abc
+True
+```
+>
+
