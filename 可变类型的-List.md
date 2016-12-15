@@ -242,3 +242,50 @@ end;
 ```
 
 这里获取元素需要用 `Get` 方法。
+
+## 添加元素
+
+您可以通过 `Add` 方法一次添加一个元素，或通过 `AddAll` 方法一次添加多个元素。看下面的例子：
+
+```delphi
+procedure AddDemo;
+var
+  List, List2: IList;
+  I: Integer;
+begin
+  List := TArrayList.Create;
+  List.Add(1);
+  List.Add('abc');
+  List.Add(3.14);
+  List.Add(True);
+  List2 := TArrayList.Create;
+  List2.AddAll(List);
+  List2.AddAll(['a','b','c']);
+  for I := 0 to List2.Count - 1 do Writeln(List2[I]);
+  List2.Add(List);
+  List := VarToList(List2.Last());
+  for I := 0 to List.Count - 1 do Writeln(List[I]);
+end;
+```
+
+通过这个例子，您会发现可以添加任意类型（可转换为 `Variant` 类型的类型）的数据到 `IList` 对象中，甚至 `IList` 对象本身也可以作为元素添加到 `IList` 对象中，并且可通过 `AddAll` 将 `IList` 对象或者动态数组中的元素批量添加到 `IList` 对象中。
+
+上面例子的运行结果为：
+
+>
+```
+1
+abc
+3.14
+True
+a
+b
+c
+1
+abc
+3.14
+True
+```
+>
+
+上面代码中我们使用 `List2.Last` 方法来获取列表的最后一个元素，它相当于 `List2[List2.Count - 1]`，但是写起来更简单。另外，与之对应的，还有一个 `First` 方法可以用来获取第一个元素。
