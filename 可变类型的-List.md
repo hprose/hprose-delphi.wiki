@@ -466,15 +466,16 @@ True
 ```
 >
 
-`Remove` 是根据元素删除并返回删除的索引，例如：
+`Remove` 是根据元素删除并返回删除的索引，并且可以设置查找元素的方向，例如：
 
 ```delphi
 procedure RemoveDemo;
 var
   List: IList;
 begin
-  List := ArrayList([1, 'abc', 3.14, True]);
-  Writeln(List.Remove('abc'));
+  List := ArrayList([1, 'abc', 3.14, True, 'abc']);
+  Writeln(List.Remove('abc', FromEnd));
+  Writeln(List.Remove('abc', FromBeginning));
   Writeln(List.Remove(True));
 end;
 ```
@@ -483,6 +484,7 @@ end;
 
 >
 ```
+4
 1
 2
 ```
