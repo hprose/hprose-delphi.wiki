@@ -569,3 +569,82 @@ begin
 end;
 ```
 
+## 分割字符串
+
+通过 `TArrayList` 上的类方法 `Split`，可以直接将一个字符串分割为 `TArrayList` 对象。`Split` 有 7 个参数，这 7 个参数的含义分别是：
+
+1. `Str` 表示待分割的字符串。
+2. `Separator` 表示分割符，默认值是逗号（`,`），它可以是单个字符，也可以是字符串。如果该分割符为空字符串，则返回只包含一个完整 `Str` 元素的 `TArrayList` 对象。
+3. `Limit` 表示最多分割为几个元素，默认值是 `0`，表示没有限制。
+4. `TrimItem` 表示是否去掉分割后的字符串的首尾空格，默认为 `False`。
+5. `SkipEmptyItem` 表示是否忽略空串元素，默认为 `False`。
+6. `Sync` 跟 `TArrayList` 构造方法的 `Sync` 参数意义相同。
+7. `ReadWriteSync` 跟 `TArrayList` 构造方法的 `ReadWriteSync` 参数意义相同。
+
+例如：
+
+```delphi
+procedure PrintList(List: IList);
+var
+  I: Integer;
+begin
+  for I := 0 to List.Count - 1 do Writeln(List[I]);
+  Writeln('--------');
+end;
+
+procedure SplitDemo;
+var
+  S: String;
+begin
+  S := 'Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday,';
+  PrintList(TArrayList.Split(S));
+  PrintList(TArrayList.Split(S, ', '));
+  PrintList(TArrayList.Split(S, ',', 4));
+  PrintList(TArrayList.Split(S, ',', 0, true));
+  PrintList(TArrayList.Split(S, ',', 0, true, true));
+end;
+```
+
+该程序的运行结果为：
+
+
+```
+Monday
+ Tuesday
+ Wednesday
+ Thursday
+ Friday
+ Saturday
+ Sunday
+--------
+Monday
+Tuesday
+Wednesday
+Thursday
+Friday
+Saturday
+Sunday,
+--------
+Monday
+ Tuesday
+ Wednesday
+ Thursday, Friday, Saturday, Sunday,
+--------
+Monday
+Tuesday
+Wednesday
+Thursday
+Friday
+Saturday
+Sunday
+
+--------
+Monday
+Tuesday
+Wednesday
+Thursday
+Friday
+Saturday
+Sunday
+--------
+```
