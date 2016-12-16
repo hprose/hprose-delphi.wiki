@@ -739,7 +739,7 @@ var
 begin
   List := ArrayList([1, 'abc', 3.14, True]);
   List.Reverse;
-  for I := 0 to List.Count - 1 do Writeln(List[I]);
+  Writeln(List.Join);
 end;
 ```
 
@@ -747,10 +747,7 @@ end;
 
 >
 ```
-True
-3.14
-abc
-1
+True,3.14,abc,1
 ```
 >
 
