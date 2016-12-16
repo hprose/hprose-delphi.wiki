@@ -700,7 +700,7 @@ Monday; Tuesday; Wednesday; Thursday; Friday; Saturday; Sunday
 
 # Pack 方法
 
-该方法是把所有元素值不是 `Unassigned` 的元素聚在一起，同时把 `Count` 的值改变，这样，所有没有值的元素就会被删除，但是并不会减少`Capacity`。如果你想把没用的空间都释放掉的话，可以把 `Capacity` 设置成 `Count`。
+该方法是把所有值不是 `Unassigned` 的元素聚在一起，同时把 `Count` 的属性值改变，这样，所有值为 `Unassigned` 的元素就会被删除，但是并不会减少 `Capacity`。如果你想把没用的空间都释放掉的话，可以把 `Capacity` 设置成 `Count`。
 
 ```delphi
 procedure PackDemo;
