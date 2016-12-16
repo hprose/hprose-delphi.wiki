@@ -350,6 +350,17 @@ True
 ```
 >
 
+
+## 存取元素
+
+可以通过 `Item` 属性来存取 `IList` 中的元素，因为 `Item` 为默认属性，因此，`Item` 可省略，也就是可以用类似数组的方法来存取元素。
+
+但如果是将 `IList` 对象保存在了 `Variant` 变量中，则应该使用 `Get` 和 `Put` 方法来存取元素。
+
+当使用 `Item` 属性或者 `Put` 方法来放入元素时，如果下标超过原最大下标，只要没有超过 `MaxListSize`，列表会自动扩容。但如果下标小于 0 或者超过 `MaxListSize` 则会抛出异常。
+
+当使用 `Item` 属性或者 `Get` 方法来获取元素时，如果下标越界会返回 `Unassigned` 这样一个 `Variant` 值，不会抛出异常。
+
 ## 移动元素
 
 通过 `Move` 方法可以将一个元素从一个位置移动到另一个位置，例如：
@@ -685,4 +696,3 @@ Monday; Tuesday; Wednesday; Thursday; Friday; Saturday; Sunday
 ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 ```
 >
-
