@@ -672,7 +672,7 @@ begin
   List := TArrayList.Split(S);
   Writeln(List.Join);
   Writeln(List.Join('; '));
-  Writeln(List.Join('", "', '"', '"'));
+  Writeln(List.Join('", "', '["', '"]'));
 end;
 ```
 
@@ -682,7 +682,7 @@ end;
 ```
 Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday
 Monday; Tuesday; Wednesday; Thursday; Friday; Saturday; Sunday
-"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
+["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 ```
 >
 
