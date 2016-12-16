@@ -140,6 +140,7 @@ IImmutableList = interface(IReadWriteSync)
     procedure Reverse;
     procedure Sort; overload;
     procedure Sort(CompareProc: TListCompareMethod); overload;
+    procedure Shuffle;
     procedure TrimExcess;
     property Item[Index: Integer]: Variant read Get write Put; default;
     property Capacity: Integer read GetCapacity write SetCapacity;
@@ -785,3 +786,19 @@ end;
 ```
 >
 
+## 洗牌
+
+除了可以把 `IList` 中的元素进行排序，还可以把元素的顺序打乱，使用 `Shuffle` 方法可以将 `IList` 中的元素顺序随机打乱，例如：
+
+```delphi
+procedure ShuffleDemo;
+var
+  List: IList;
+begin
+  List := ArrayList([3, 5, 1, 2, 4, 9, 7, 6, 8]);
+  List.Shuffle;
+  Writeln(List.Join);
+end;
+```
+
+该程序运行结果几乎每次都不相同。
