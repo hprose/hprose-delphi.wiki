@@ -525,7 +525,7 @@ end;
 
 如果你在对共享的 `IList` 对象进行读写操作时，读操作远远多于写操作，可以使用多读单写锁来提高性能。这部分在 [创建 TArrayList 对象](#创建-tarraylist-对象)一节已经介绍了，这里就不在重复了。
 
-# 转换为数组
+## 转换为数组
 
 通过 `ToArray` 方法，可以将 `IList` 对象直接转换为动态数组。例如：
 
@@ -553,4 +553,19 @@ end;
 9
 ```
 >
+
+## for...in 支持
+
+如果您使用 Delphi 2005 或更高版本，或者 FreePascal 2.5.1 或更高版本，您可以通过 `for...in` 语句来枚举 `IList` 接口的元素：
+
+```delphi
+procedure ForInDemo;
+var
+  List: IList;
+  V: Variant;
+begin
+  List := ArrayList([1, 'abc', 3.14, True]);
+  for V in List do Writeln(V);
+end;
+```
 
