@@ -350,16 +350,6 @@ True
 ```
 >
 
-## 存取元素
-
-可以通过 `Item` 属性来存取 `IList` 中的元素，因为 `Item` 为默认属性，所以 `Item` 可省略。也就是说，可以用存取数组元素的方法来存取 `IList` 的元素。
-
-但如果是将 `IList` 对象保存在了 `Variant` 变量中，则只能使用 `Get` 和 `Put` 方法来存取元素。
-
-当使用 `Item` 属性或者 `Put` 方法来放入元素时，如果下标超过原最大下标，只要没有超过 `MaxListSize`，列表会自动扩容。但如果下标小于 0 或者超过 `MaxListSize` 则会抛出异常。
-
-当使用 `Item` 属性或者 `Get` 方法来获取元素时，如果下标越界会返回 `Unassigned` 这样一个 `Variant` 值，不会抛出异常。
-
 ## 移动元素
 
 通过 `Move` 方法可以将一个元素从一个位置移动到另一个位置，例如：
@@ -695,3 +685,43 @@ Monday; Tuesday; Wednesday; Thursday; Friday; Saturday; Sunday
 ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 ```
 >
+
+## 存取元素
+
+可以通过 `Item` 属性来存取 `IList` 中的元素，因为 `Item` 为默认属性，所以 `Item` 可省略。也就是说，可以用存取数组元素的方法来存取 `IList` 的元素。
+
+但如果是将 `IList` 对象保存在了 `Variant` 变量中，则只能使用 `Get` 和 `Put` 方法来存取元素。
+
+当使用 `Item` 属性或者 `Put` 方法来放入元素时，如果下标超过原最大下标，只要没有超过 `MaxListSize`，列表会自动扩容。但如果下标小于 0 或者超过 `MaxListSize` 则会抛出异常。
+
+当使用 `Item` 属性或者 `Get` 方法来获取元素时，如果下标越界会返回 `Unassigned` 这样一个 `Variant` 值，不会抛出异常。
+
+例子暂且不举，下面这个方法中你会马上看到例子。
+
+# Pack 方法
+
+该方法是把所有元素值不是 `Unassigned` 的元素聚在一起，同时把 `Count` 的值改变，这样，所有没有值的元素就会被删除，但是并不会减少`Capacity`。如果你想把没用的空间都释放掉的话，可以把 `Capacity` 设置成 `Count`。
+
+```delphi
+procedure PackDemo;
+var
+  L: IList;
+begin
+  L := ArrayList([1, 'abc', 3.14, True]);
+  L[10] := 'test';
+  Writeln(L.Count);
+  Writeln(L[10]);
+  L.Pack;
+  Writeln(L.Count);
+  Writeln(L[4]);
+end;
+```
+
+运行结果为：
+
+```
+11
+test
+5
+test
+```
