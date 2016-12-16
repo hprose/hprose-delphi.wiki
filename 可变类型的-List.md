@@ -698,22 +698,28 @@ Monday; Tuesday; Wednesday; Thursday; Friday; Saturday; Sunday
 
 例子暂且不举，下面这个方法中你会马上看到例子。
 
-## Pack 方法
+## 压缩
 
-该方法是把所有值不是 `Unassigned` 的元素聚在一起，同时把 `Count` 的属性值改变，这样，所有值为 `Unassigned` 的元素就会被删除，但是并不会减少 `Capacity`。如果你想把没用的空间都释放掉的话，可以把 `Capacity` 设置成 `Count`。
+`IList` 提供了一个 `Pack` 方法用于把 `IList` 对象中所有值不是 `Unassigned` 的元素聚在一起，同时把 `Count` 的属性值改变，这样，所有值为 `Unassigned` 的元素就会被删除。但是该操作并不会减少 `Capacity`，如果你想把没用的空间都释放掉的话，可以再调用 `TrimExcess` 方法，它会把 `Capacity` 设置成 `Count`。
 
 ```delphi
 procedure PackDemo;
 var
   L: IList;
+  N: Integer;
 begin
   L := ArrayList([1, 'abc', 3.14, True]);
   L[10] := 'test';
   Writeln(L.Count);
   Writeln(L[10]);
+  N := L.Capacity;
   L.Pack;
   Writeln(L.Count);
   Writeln(L[4]);
+  Writeln(L.Capacity = N);
+  L.TrimExcess;
+  Writeln(L.Capacity = N);
+  Writeln(L.Count = L.Capacity);
 end;
 ```
 
@@ -725,6 +731,9 @@ end;
 test
 5
 test
+True
+False
+True
 ```
 >
 
@@ -773,3 +782,4 @@ end;
 1,2,3,4,5,6,7,8,9
 ```
 >
+
