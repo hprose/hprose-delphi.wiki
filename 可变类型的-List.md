@@ -698,7 +698,7 @@ Monday; Tuesday; Wednesday; Thursday; Friday; Saturday; Sunday
 
 例子暂且不举，下面这个方法中你会马上看到例子。
 
-# Pack 方法
+## Pack 方法
 
 该方法是把所有值不是 `Unassigned` 的元素聚在一起，同时把 `Count` 的属性值改变，这样，所有值为 `Unassigned` 的元素就会被删除，但是并不会减少 `Capacity`。如果你想把没用的空间都释放掉的话，可以把 `Capacity` 设置成 `Count`。
 
@@ -728,7 +728,7 @@ test
 ```
 >
 
-# 翻转
+## 翻转
 
 如果你希望把列表中的元素位置翻转，可以使用 `Reverse` 方法，例如：
 
@@ -754,3 +754,25 @@ abc
 ```
 >
 
+## 排序
+
+如果列表中的元素是可排序的，那么可以通过 `Sort` 方法进行排序。所谓可排序是指任意两个元素之间都是可以比较大小的。默认是按照从小到大的顺序排列的，你也可以自己定制排序比较方法。
+
+```delphi
+procedure SortDemo;
+var
+  List: IList;
+begin
+  List := ArrayList([3, 5, 1, 2, 4, 9, 7, 6, 8]);
+  List.Sort;
+  Writeln(List.Join);
+end;
+```
+
+运行结果为：
+
+>
+```
+1,2,3,4,5,6,7,8,9
+```
+>
