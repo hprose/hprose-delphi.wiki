@@ -649,3 +649,40 @@ Saturday
 Sunday
 --------
 ```
+
+## 合并字符串
+
+天下大势，分久必合，合久必分。前面讲了分割字符串，那肯定就少不了合并字符串。
+
+如果 `IList` 对象中所有的元素都是字符串，或者都可以转换为字符串类型，那么就可以通过 `Join` 方法，将这些元素以指定的方式连接成一个字符串。Join 方法有 3 个参数：
+
+1. `Glue` 参数是用于合并两个字符串之间字符串，默认是逗号（`,`）。
+2. `LeftPad` 参数是补在合并之后的字符串开头的字符串，默认是空字符串。
+2. `RightPad` 参数是补在合并之后的字符串结尾的字符串，默认是空字符串。
+
+例如：
+
+```delphi
+procedure JoinDemo;
+var
+  S: String;
+  List: IList;
+begin
+  S := 'Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday';
+  List := TArrayList.Split(S);
+  Writeln(List.Join);
+  Writeln(List.Join('; '));
+  Writeln(List.Join('", "', '"', '"'));
+end;
+```
+
+运行结果为：
+
+>
+```
+Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday
+Monday; Tuesday; Wednesday; Thursday; Friday; Saturday; Sunday
+"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
+```
+>
+
