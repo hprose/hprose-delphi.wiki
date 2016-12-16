@@ -524,3 +524,33 @@ end;
 当您在多个线程中操作同一个 `IList` 对象时，为了保证数据的线程安全性，需要对这个对象进行同步操作。通过 `Lock`、`UnLock` 方法可以非常方便的实现对 `IList` 对象自身的线程同步。只需要在操作该对象前，调用该对象的 `Lock` 方法，所有操作完成后，再调用 `Unlock` 方法即可。
 
 如果你在对共享的 `IList` 对象进行读写操作时，读操作远远多于写操作，可以使用多读单写锁来提高性能。这部分在 [创建 TArrayList 对象](#创建-tarraylist-对象)一节已经介绍了，这里就不在重复了。
+
+# 转换为数组
+
+通过 `ToArray` 方法，可以将 `IList` 对象直接转换为动态数组。例如：
+
+```delphi
+procedure ToArrayDemo;
+var
+  List: IList;
+  A: array of Integer;
+  I: Integer;
+begin
+  List := ArrayList([1, 3, 4, 5, 9]);
+  A := List.ToArray(varInteger);
+  for I := 0 to Length(A) - 1 do Writeln(A[I]);
+end;
+```
+
+运行结果如下：
+
+>
+```
+1
+3
+5
+7
+9
+```
+>
+
