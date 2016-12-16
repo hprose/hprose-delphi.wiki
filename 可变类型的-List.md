@@ -719,9 +719,38 @@ end;
 
 运行结果为：
 
+>
 ```
 11
 test
 5
 test
 ```
+>
+
+# 翻转
+
+如果你希望把列表中的元素位置翻转，可以使用 `Reverse` 方法，例如：
+
+```delphi
+procedure ReverseDemo;
+var
+  List: IList;
+begin
+  List := ArrayList([1, 'abc', 3.14, True]);
+  List.Reverse;
+  for I := 0 to List.Count - 1 do Writeln(List[I]);
+end;
+```
+
+运行结果为：
+
+>
+```
+True
+3.14
+abc
+1
+```
+>
+
