@@ -788,14 +788,14 @@ end;
 
 ## 洗牌
 
-除了可以把 `IList` 中的元素进行排序，还可以把元素的顺序打乱，使用 `Shuffle` 方法可以将 `IList` 中的元素顺序随机打乱，例如：
+除了可以把 `IList` 中的元素进行排序，还可以把元素的顺序打乱，使用 `Shuffle` 方法可以将 `IList` 中的元素顺序随机打乱，洗牌算法跟排序算法不同，洗牌算法不要求元素之间是可比较的。例如：
 
 ```delphi
 procedure ShuffleDemo;
 var
   List: IList;
 begin
-  List := ArrayList([3, 5, 1, 2, 4, 9, 7, 6, 8]);
+  List := ArrayList([1, 'abc', 3.14, True]);
   List.Shuffle;
   Writeln(List.Join);
 end;
