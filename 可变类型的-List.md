@@ -802,3 +802,10 @@ end;
 ```
 
 该程序运行结果几乎每次都不相同。
+
+# THashedList 类
+
+该类继承自 `TArrayList`。它内部增加了一个 `HashBucket` 来管理每个元素的 `Hash` 值与索引之间的关系。这使得在该类的对象上执行`Contains`、`IndexOf`、`LastIndexOf`、`Remove` 等操作的时间复杂度为 O(1)，而 `TArrayList` 上执行这些个操作的时间复杂度为 O(n)。
+
+它的操作和效果与 `TArrayList` 完全相同。这里就不在单独举例了。
+
