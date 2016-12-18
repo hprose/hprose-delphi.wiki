@@ -443,6 +443,8 @@ TRUE
 
 通过上面的例子我们还可以看出 `Contains`, `IndexOf` 和 `LastIndexOf` 方法的不同之处。`Contains` 方法只返回存在与否。`IndexOf` 方法会返回具体位置，如果不存在，则返回 `-1`。`LastIndexOf` 方法也是返回具体的位置，但是它是从后往前查找。
 
+另外，`IndexOf` 和 `LastIndexOf` 方法还可以指定开始查找位置 `StartIndex`，以及从开始查找位置起要检查的元素个数 `ACount`。
+
 这三个方法在 `TArrayList` 中的时间复杂度都是 O(n)，这与后面将要介绍的 `THashedList` 和 `TCaseInsensitiveHashedList` 是不同的，后面我们在介绍它们时再举例说明。
 
 ## 删除元素
