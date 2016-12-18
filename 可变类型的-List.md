@@ -805,7 +805,7 @@ end;
 
 # THashedList 类
 
-该类继承自 `TArrayList`。它内部增加了一个 `HashBucket` 来管理每个元素的 `Hash` 值与索引之间的关系。这使得在该类的对象上执行`Contains`、`IndexOf`、`LastIndexOf`、`Remove` 等操作的时间复杂度为 O(1)，而 `TArrayList` 上执行这些个操作的时间复杂度为 O(n)。
+该类继承自 `TArrayList`。它内部增加了一个 `HashBucket` 来管理每个元素的 `Hash` 值与索引之间的关系。这使得在该类的对象上执行`Contains`、`IndexOf`、`LastIndexOf`、`Remove` 操作的时间复杂度为 O(1)，而 `TArrayList` 上执行这些个操作的时间复杂度为 O(n)。
 
 虽然在包含大量元素时，使用 `THashedList` 进行反查索引操作要比 `TArrayList` 快的多，但是 `THashedList` 也会占用更多的空间，并且在进行其它操作时，比 `TArrayList` 要稍慢一些，因此，只有当你需要快速反查索引时，才有必要使用 `THashedList`。
 
@@ -813,12 +813,12 @@ end;
 
 # TCaseInsensitiveArrayList 类
 
-该类继承自 `TArrayList`，因此在该类的对象上执行 `Contains`、`IndexOf`、`LastIndexOf`、`Remove` 等操作的时间复杂度为 O(n)。但与 `TArrayList` 不同的是，如果在执行 `Contains`、`IndexOf`、`LastIndexOf`、`Remove` 等操作时，查找的是字符串元素，该类是不区分大小写的。
+该类继承自 `TArrayList`，因此在该类的对象上执行 `Contains`、 `IndexOf`、 `LastIndexOf`、 `Remove` 操作的时间复杂度为 O(n)。但与 `TArrayList` 不同的是，如果在执行 `Contains`、 `IndexOf`、 `LastIndexOf`、 `Remove` 操作时，查找的是字符串元素，该类是不区分大小写的。
 
 它的其它操作的效果与 `TArrayList` 完全相同。这里也不在单独举例了。
 
 # TCaseInsensitiveHashedList 类
 
-该类继承自 `THashedList`，因此在该类的对象上执行 `Contains`、`IndexOf`、`LastIndexOf`、`Remove` 等操作的时间复杂度为 O(1)。但与 `THashedList` 不同的是，如果在执行 `Contains`、`IndexOf`、`LastIndexOf`、`Remove` 等操作时，查找的是字符串元素，该类是不区分大小写的。
+该类继承自 `THashedList`，因此在该类的对象上执行 `Contains`、 `IndexOf`、 `LastIndexOf`、 `Remove` 操作的时间复杂度为 O(1)。但与 `THashedList` 不同的是，如果在执行 `Contains`、 `IndexOf`、 `LastIndexOf`、 `Remove` 操作时，查找的是字符串元素，该类是不区分大小写的。
 
 它的其它操作的效果与 `THashedList` 完全相同。这里也不在单独举例了。
