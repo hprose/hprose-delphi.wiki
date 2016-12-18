@@ -62,8 +62,12 @@ IImmutableList = interface(IReadWriteSync)
     function GetCount: Integer;
     function Contains(const Value: Variant): Boolean;
     function GetEnumerator: IListEnumerator;
-    function IndexOf(const Value: Variant): Integer;
-    function LastIndexOf(const Value: Variant): Integer;
+    function IndexOf(const Value: Variant): Integer; overload;
+    function IndexOf(const Value: Variant; StartIndex: Integer): Integer; overload;
+    function IndexOf(const Value: Variant; StartIndex, ACount: Integer): Integer; overload;
+    function LastIndexOf(const Value: Variant): Integer; overload;
+    function LastIndexOf(const Value: Variant; StartIndex: Integer): Integer; overload;
+    function LastIndexOf(const Value: Variant; StartIndex, ACount: Integer): Integer; overload;
     function Join(const Glue: string = ',';
                   const LeftPad: string = '';
                   const RightPad: string = ''): string;
