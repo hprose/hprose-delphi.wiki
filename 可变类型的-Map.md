@@ -129,3 +129,22 @@ Hprose 除了提供了方便的可变类型的 List，还提供了非常好用�
 如果反序列化时，指定的类型是 `IMap` 接口类型，那么反序列化时，也会反序列化为 `THashMap` 实现的具体对象。
 
 关于[[序列化和反序列化]]的内容，我们会在后面具体的章节中在详细介绍。
+
+# THashMap 类
+
+该类直接继承自 `TAbstractMap`，它是最常用的 Map。与其它语言中的 `HashMap` 不同，它的 Hash 存取是基于 `THashedList` 实现的，因此它不但可以高速存取数据，还可以保持数据插入的顺序。
+
+## 创建 THashMap 对象
+
+`THashMap` 有多个构造方法，其中一部分继承自 `TAbstractMap`：
+
+```delphi
+    constructor Create(ACapacity: Integer = 16; Factor: Single = 0.75; Sync: Boolean = True; ReadWriteSync: Boolean = False); overload; override;
+    constructor Create(ACapacity: Integer; Sync: Boolean; ReadWriteSync: Boolean = False); overload; virtual;
+    constructor Create(Sync: Boolean; ReadWriteSync: Boolean = False); overload; virtual;
+    constructor Create(const AList: IImmutableList; Sync: Boolean = True; ReadWriteSync: Boolean = False); overload; virtual;
+    constructor Create(const AMap: IMap; Sync: Boolean = True; ReadWriteSync: Boolean = False); overload; virtual;
+    constructor Create(const Container: Variant; Sync: Boolean = True; ReadWriteSync: Boolean = False); overload; virtual;
+    constructor Create(const ConstArray: array of const; Sync: Boolean = True; ReadWriteSync: Boolean = False); overload; virtual;
+```
+
